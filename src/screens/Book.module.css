@@ -345,3 +345,34 @@
 .confirmBtn:hover {
   background: var(--color-primary-dk);
 }
+
+@media (max-width: 640px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .main {
+    padding: 32px 16px 60px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .headline {
+    font-size: 1.6rem;
+  }
+
+  .subline {
+    margin-bottom: 24px;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+
+  .formCard {
+    padding: 24px 18px;
+  }
+}

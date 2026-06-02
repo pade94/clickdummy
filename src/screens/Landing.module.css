@@ -216,6 +216,41 @@
   color: var(--color-primary);
 }
 
+@media (max-width: 640px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 20px 48px;
+    gap: 0;
+  }
+
+  .heroVisual {
+    display: none;
+  }
+
+  .headline {
+    font-size: 2rem;
+  }
+
+  .subline {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+
+  .cta,
+  .bookingCta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .trustBadges {
+    gap: 8px;
+  }
+}
+
 /* --- Preview visual --- */
 
 .heroVisual {

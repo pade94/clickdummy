@@ -193,3 +193,38 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+@media (max-width: 640px) {
+  .header {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .main {
+    padding: 28px 16px 0;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .footer {
+    padding: 12px 16px;
+  }
+
+  .footerInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .footerHint {
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSurvey } from '../context/SurveyContext.jsx'
 import ScoreRing from '../components/ScoreRing.jsx'
@@ -7,13 +7,22 @@ import MicroMeasure from '../components/MicroMeasure.jsx'
 import SocialProofBanner from '../components/SocialProofBanner.jsx'
 import styles from './Results.module.css'
 
+const BOOKING_TARGET = 4
+
 export default function Results() {
     const navigate = useNavigate()
     const { scores, allAnswered } = useSurvey()
+    const [bookingCount, setBookingCount] = useState(1)
 
     useEffect(() => {
         if (!allAnswered) navigate('/survey', { replace: true })
     }, [allAnswered, navigate])
+
+    useEffect(() => {
+        if (bookingCount >= BOOKING_TARGET) return
+        const timer = setTimeout(() => setBookingCount(c => c + 1), 50)
+        return () => clearTimeout(timer)
+    }, [bookingCount])
 
     if (!scores) return null
 
@@ -120,69 +129,6 @@ export default function Results() {
                         <SocialProofBanner size="large" />
                     </div>
 
-                    {/* Booking */}
-                    <div className={`${styles.card} ${styles.cardWide} ${styles.bookingCard}`}>
-                        <div className={styles.cardLabel}>Weitere Maßnahmen</div>
-                        <div className={styles.bookingGrid}>
-                            {isElevated(scores.totalRisk.label) && (
-                                <>
-                                    <a
-                                        href="#kalender-einzelcoaching"
-                                        className={styles.bookingBtn}
-                                        onClick={e => e.preventDefault()}
-                                    >
-                                        <span className={styles.bookingIcon}>
-                                            <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" /></svg>
-                                        </span>
-                                        <span className={styles.bookingContent}>
-                                            <span className={styles.bookingTitle}>Einzelcoaching buchen</span>
-                                            <span className={styles.bookingDesc}>Persönlicher Termin zur individuellen Belastungsreduktion</span>
-                                        </span>
-                                        <span className={styles.bookingArrow}>
-                                            <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
-                                        </span>
-                                    </a>
-
-                                    <a
-                                        href="#kalender-workshop"
-                                        className={styles.bookingBtn}
-                                        onClick={e => e.preventDefault()}
-                                    >
-                                        <span className={styles.bookingIcon}>
-                                            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" /></svg>
-                                        </span>
-                                        <span className={styles.bookingContent}>
-                                            <span className={styles.bookingTitle}>
-                                                Workshop: {workshopArea(scores)} buchen
-                                            </span>
-                                            <span className={styles.bookingDesc}>Gruppenformat für den kritischsten Belastungsbereich Ihres Teams</span>
-                                        </span>
-                                        <span className={styles.bookingArrow}>
-                                            <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
-                                        </span>
-                                    </a>
-                                </>
-                            )}
-
-                            <a
-                                href="#kalender-ki-workshop"
-                                className={`${styles.bookingBtn} ${styles.bookingBtnAi}`}
-                                onClick={e => e.preventDefault()}
-                            >
-                                <span className={styles.bookingIcon}>
-                                    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" /></svg>
-                                </span>
-                                <span className={styles.bookingContent}>
-                                    <span className={styles.bookingTitle}>KI-Workshop buchen</span>
-                                    <span className={styles.bookingDesc}>Kompaktes Format: Umgang mit KI, Automatisierung und digitalem Wandel</span>
-                                </span>
-                                <span className={styles.bookingArrow}>
-                                    <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
-                                </span>
-                            </a>
-                        </div>
-                    </div>
-
                 </div>
 
                 <div className={styles.actions}>
@@ -192,12 +138,81 @@ export default function Results() {
                         <span className={styles.comingSoon}>Demnächst</span>
                     </button>
                     <div className={styles.actionsRight}>
-                        <button className={styles.btnOutline} onClick={() => navigate('/book')}>
-                            Team-Detailanalyse anfragen
-                        </button>
+                        <div className={styles.bookingCtaGroup}>
+                            <button className={styles.btnOutline} onClick={() => navigate('/book')}>
+                                Team-Detailanalyse anfragen
+                            </button>
+                            <div className={styles.bookingCounter}>
+                                <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l3-3z" clipRule="evenodd" /></svg>
+                                <span><span className={styles.bookingNumber}>{bookingCount}</span> Beratungsgespräche bereits vereinbart</span>
+                            </div>
+                        </div>
                         <button className={styles.btnPrimary} onClick={() => navigate('/')}>
                             Neue Analyse starten
                         </button>
+                    </div>
+                </div>
+
+                {/* Booking */}
+                <div className={`${styles.card} ${styles.bookingCard} ${styles.bookingCardBottom}`}>
+                    <div className={styles.cardLabel}>Weitere Maßnahmen</div>
+                    <div className={styles.bookingGrid}>
+                        {isElevated(scores.totalRisk.label) && (
+                            <>
+                                <a
+                                    href="#kalender-einzelcoaching"
+                                    className={styles.bookingBtn}
+                                    onClick={e => e.preventDefault()}
+                                >
+                                    <span className={styles.bookingIcon}>
+                                        <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" /></svg>
+                                    </span>
+                                    <span className={styles.bookingContent}>
+                                        <span className={styles.bookingTitle}>Einzelcoaching buchen</span>
+                                        <span className={styles.bookingDesc}>Persönlicher Termin zur individuellen Belastungsreduktion</span>
+                                    </span>
+                                    <span className={styles.bookingArrow}>
+                                        <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                                    </span>
+                                </a>
+
+                                <a
+                                    href="#kalender-workshop"
+                                    className={styles.bookingBtn}
+                                    onClick={e => e.preventDefault()}
+                                >
+                                    <span className={styles.bookingIcon}>
+                                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" /></svg>
+                                    </span>
+                                    <span className={styles.bookingContent}>
+                                        <span className={styles.bookingTitle}>
+                                            Workshop: {workshopArea(scores)} buchen
+                                        </span>
+                                        <span className={styles.bookingDesc}>Gruppenformat für den kritischsten Belastungsbereich Ihres Teams</span>
+                                    </span>
+                                    <span className={styles.bookingArrow}>
+                                        <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                                    </span>
+                                </a>
+                            </>
+                        )}
+
+                        <a
+                            href="#kalender-ki-workshop"
+                            className={`${styles.bookingBtn} ${styles.bookingBtnAi}`}
+                            onClick={e => e.preventDefault()}
+                        >
+                            <span className={styles.bookingIcon}>
+                                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" /></svg>
+                            </span>
+                            <span className={styles.bookingContent}>
+                                <span className={styles.bookingTitle}>KI-Workshop buchen</span>
+                                <span className={styles.bookingDesc}>Kompaktes Format: Umgang mit KI, Automatisierung und digitalem Wandel</span>
+                            </span>
+                            <span className={styles.bookingArrow}>
+                                <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                            </span>
+                        </a>
                     </div>
                 </div>
             </main>

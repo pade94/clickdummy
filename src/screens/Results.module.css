@@ -365,6 +365,33 @@
   gap: 10px;
 }
 
+.bookingCtaGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bookingCounter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #5a7190;
+}
+
+.bookingCounter svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+.bookingNumber {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
 .btnOutline {
   display: inline-flex;
   align-items: center;
@@ -382,4 +409,65 @@
 
 .btnOutline:hover {
   background: var(--color-primary-lt);
+}
+
+.bookingCardBottom {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .main {
+    padding: 28px 16px 60px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .totalScoreLayout {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .subscores {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .actionsRight {
+    flex-direction: column;
+  }
+
+  .btnSecondary,
+  .btnPrimary,
+  .btnOutline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bookingBtn {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .bookingCardBottom {
+    margin-top: 16px;
+  }
 }
