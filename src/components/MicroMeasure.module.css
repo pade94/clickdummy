@@ -1,0 +1,28 @@
+.card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--color-primary-lt);
+  border: 1px solid #c8d9ef;
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-primary-dk);
+  margin-bottom: 6px;
+}
+
+.desc {
+  font-size: 0.875rem;
+  color: var(--color-text);
+  line-height: 1.55;
+}
