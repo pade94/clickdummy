@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
 import styles from './SocialProofBanner.module.css'
 
-const TARGET_LANDING = 47
-const TARGET_RESULTS = 48
+const TARGET_LANDING = 8
+const TARGET_RESULTS = 9
 
 export default function SocialProofBanner({ size = 'small' }) {
   const target = size === 'large' ? TARGET_RESULTS : TARGET_LANDING
-  const [count, setCount] = useState(target - 7)
+  const [count, setCount] = useState(Math.max(1, target - 4))
 
   useEffect(() => {
     if (count >= target) return
@@ -24,7 +24,7 @@ export default function SocialProofBanner({ size = 'small' }) {
           <div>
             <div className={styles.largeCount}>
               <span className={styles.number}>{count}</span>
-              {' '}HR-Teams managen Burnout-Risiken aktiv
+              {' '}Führungskräfte managen Burnout-Risiken aktiv
             </div>
             <div className={styles.largeSub}>Sie zählen jetzt dazu.</div>
           </div>
@@ -40,7 +40,7 @@ export default function SocialProofBanner({ size = 'small' }) {
       </svg>
       <span>
         <span className={styles.number}>{count}</span>
-        {' '}HR-Teams analysieren bereits ihr Burnout-Risiko
+        {' '}Führungskräfte analysieren bereits ihr Burnout-Risiko
       </span>
     </div>
   )

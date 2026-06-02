@@ -191,9 +191,14 @@ export default function Results() {
                         Anonymisierte Team-Insights anzeigen
                         <span className={styles.comingSoon}>Demnächst</span>
                     </button>
-                    <button className={styles.btnPrimary} onClick={() => navigate('/')}>
-                        Neue Analyse starten
-                    </button>
+                    <div className={styles.actionsRight}>
+                        <button className={styles.btnOutline} onClick={() => navigate('/book')}>
+                            Team-Detailanalyse anfragen
+                        </button>
+                        <button className={styles.btnPrimary} onClick={() => navigate('/')}>
+                            Neue Analyse starten
+                        </button>
+                    </div>
                 </div>
             </main>
         </div>
