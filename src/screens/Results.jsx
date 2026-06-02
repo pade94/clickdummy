@@ -4,6 +4,7 @@ import { useSurvey } from '../context/SurveyContext.jsx'
 import ScoreRing from '../components/ScoreRing.jsx'
 import ScoreBar from '../components/ScoreBar.jsx'
 import MicroMeasure from '../components/MicroMeasure.jsx'
+import SocialProofBanner from '../components/SocialProofBanner.jsx'
 import styles from './Results.module.css'
 
 export default function Results() {
@@ -112,6 +113,11 @@ export default function Results() {
                                 <MicroMeasure key={m.id} measure={m} />
                             ))}
                         </div>
+                    </div>
+
+                    {/* Social proof */}
+                    <div className={styles.cardWide}>
+                        <SocialProofBanner size="large" />
                     </div>
 
                     {/* Booking */}
